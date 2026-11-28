@@ -246,10 +246,12 @@ export function EditMealForm({
                 <PasteLinkButton
                     value={recipeLink}
                     onChange={(val) => form.setFieldValue("recipeLink", val)}
+                    text={t('Blog')}
                 />
                 <PasteLinkButton
                     value={videoLink}
                     onChange={(val) => form.setFieldValue("videoLink", val)}
+                    text={t('Video')}
                 />
 
                 <Switch

@@ -11,7 +11,7 @@ export function DeleteXActionIcon({onClick}: { onClick?: () => void }) {
             right="2px"
             size="md"
             variant="subtle"
-            radius="sm"
+            radius="md"
         >
             <TbX size={18} />
         </ActionIcon>

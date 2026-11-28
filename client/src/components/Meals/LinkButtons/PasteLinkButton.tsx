@@ -5,9 +5,10 @@ import {t} from "../../../utils/translate.ts";
 
 import classes from "./RecipeLink.module.css";
 
-interface RecipeLinkEditableProps {
+interface PasteLinkButtonProps {
     value?: string;
     onChange: (value: string) => void;
+    text: string;
 }
 
 function isValidUrl(string: string): boolean {
@@ -19,7 +20,7 @@ function isValidUrl(string: string): boolean {
     }
 }
 
-export function PasteLinkButton({value, onChange}: RecipeLinkEditableProps) {
+export function PasteLinkButton({value, onChange, text}: PasteLinkButtonProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [tempValue, setTempValue] = useState(value || "");
     console.log(value, onChange);
@@ -66,7 +67,7 @@ export function PasteLinkButton({value, onChange}: RecipeLinkEditableProps) {
                     onClick={handleClick}
                     rightSection={!value && <LuClipboardPaste size={20} />}
             >
-                {value ? t('Edit Link') : t('Blog')}
+                {value ? t('Edit Link') : text}
             </Button>
 
             <Modal
