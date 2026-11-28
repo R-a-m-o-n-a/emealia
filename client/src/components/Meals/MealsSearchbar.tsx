@@ -50,14 +50,14 @@ export function MealsSearchbar({meals, allTags, query, onQueryChange, onFiltered
         const q = query.trim().toLowerCase();
 
         const titleSuggestions = meals
-            .map((m) => ({label: m.title, group: "Meals"}))
+            .map((m) => ({id: m.id, label: m.title, group: "Meals"}))
             .filter((s) => s.label.toLowerCase().includes(q));
 
         const tagSuggestions = allTags
-            .map((t) => ({label: t.name, group: "Tags"}))
+            .map((t) => ({id: t.id, label: t.name, group: "Tags"}))
             .filter((s) => s.label.toLowerCase().includes(q));
 
-        const combined = [...titleSuggestions, ...tagSuggestions];
+        const combined = [...tagSuggestions, ...titleSuggestions];
         return combined.slice(0, MAX_SUGGESTIONS);
     }, [query, meals, allTags]);
 
@@ -96,6 +96,8 @@ export function MealsSearchbar({meals, allTags, query, onQueryChange, onFiltered
         return groups;
     }, [suggestions]);
 
+    const dropdownArrow = combobox.dropdownOpened ? <TbChevronUp /> : <TbChevronDown />;
+
     return (
         <Combobox
             store={combobox}
@@ -111,7 +113,7 @@ export function MealsSearchbar({meals, allTags, query, onQueryChange, onFiltered
                     onBlur={() => combobox.closeDropdown()}
                     autoFocus
                     className={classes.searchInput}
-                    rightSection={combobox.dropdownOpened ? <TbChevronUp /> : <TbChevronDown />}
+                    rightSection={suggestions.length && query && dropdownArrow}
                     rightSectionPointerEvents="none"
                     onClick={() => combobox.toggleDropdown()}
                     radius="xl"
@@ -123,7 +125,7 @@ export function MealsSearchbar({meals, allTags, query, onQueryChange, onFiltered
                     {Object.entries(groupedOptions).map(([group, items]) => (
                         <Combobox.Group key={group} label={group}>
                             {items.map((item) => (
-                                <Combobox.Option key={`${group}-${item.label}`} value={item.label}>
+                                <Combobox.Option key={item.id} value={item.label}>
                                     {item.label}
                                 </Combobox.Option>
                             ))}
