@@ -1,3 +1,4 @@
+import type {Meal} from "@emealia/shared";
 import {useAuth} from "../../../contexts/AuthContext.tsx";
 import {useMealsWithCategoriesAndTags} from "../../../utils/data/helpers/useMealsWithCategoriesAndTags.ts";
 import {t} from "../../../utils/translate.ts";
@@ -8,7 +9,12 @@ import classes from "./MealsList.module.css";
 
 const UNCATEGORIZED_KEY = '__uncategorized__';
 
-export function MealsList() {
+interface MealsListProps {
+    /** When provided (e.g. from a search filter), overrides the full meal list. */
+    filteredMeals?: Meal[] | null;
+}
+
+export function MealsList({filteredMeals}: MealsListProps) {
     const {userId} = useAuth();
     const result = useMealsWithCategoriesAndTags(userId);
 
@@ -16,10 +22,12 @@ export function MealsList() {
         return <div className={classes.mealsList}>Loading...</div>;
     }
 
-    const {meals, categoryMap, tagMap} = result;
-    tagMap.values(); // todo filters (added this line just to remove linting error of unused var for now
+    const {meals, categoryMap} = result;
 
-    const mealsByCategory = meals.reduce<Record<string, typeof meals>>((acc, meal) => {
+    // Use filtered list when a search is active, otherwise show all meals
+    const displayMeals = filteredMeals ?? meals;
+
+    const mealsByCategory = displayMeals.reduce<Record<string, typeof displayMeals>>((acc, meal) => {
         const categoryId = meal.categoryId ?? UNCATEGORIZED_KEY;
         acc[categoryId] = acc[categoryId] || [];
         acc[categoryId].push(meal);
