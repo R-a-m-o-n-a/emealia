@@ -1,10 +1,6 @@
 import {useLiveQuery} from 'dexie-react-hooks';
 import {db} from '../db';
 
-/**
- * Returns meals enriched with their resolved tag name arrays,
- * plus the full tag list and categoryMap — everything the search needs in one query.
- */
 export function useMealsWithTagNames(userId: string) {
     return useLiveQuery(async () => {
         const [meals, allTags, allMealTagRelations, categories] = await Promise.all([
