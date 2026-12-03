@@ -8,6 +8,7 @@ interface SwappingIconButtonProps {
     childIfFalse: ReactNode;
 }
 
+// todo improve animation: make burger become x and remove interaction possibility during transition
 export function SwappingButtons({togglingBoolean, childIfTrue, childIfFalse}: SwappingIconButtonProps) {
     return (
         <Box display="grid" flex="none">
