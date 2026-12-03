@@ -15,13 +15,25 @@ interface SearchbarProps {
     query: string;
     onQueryChange: (query: string) => void;
     onFilteredMealsChange: (filtered: Meal[] | null) => void;
+    isOpen?: boolean;
 }
 
 const MAX_SUGGESTIONS = 8;
 
-export function MealsSearchbar({meals, allTags, query, onQueryChange, onFilteredMealsChange}: SearchbarProps) {
+export function MealsSearchbar({meals, allTags, query, onQueryChange, onFilteredMealsChange, isOpen = true}: SearchbarProps) {
     const combobox = useCombobox();
     const inputRef = useRef<HTMLInputElement>(null);
+    const prevIsOpenRef = useRef(false);
+
+    useEffect(() => {
+        if (isOpen && !prevIsOpenRef.current) {
+            inputRef.current?.focus({preventScroll: true});
+        } else if (!isOpen && prevIsOpenRef.current) {
+            inputRef.current?.blur();
+            combobox.closeDropdown();
+        }
+        prevIsOpenRef.current = isOpen;
+    }, [isOpen, combobox]);
 
     // Close suggestions the moment the user starts scrolling
     useEffect(() => {
@@ -111,9 +123,9 @@ export function MealsSearchbar({meals, allTags, query, onQueryChange, onFiltered
                     onChange={handleInputChange}
                     onFocus={() => combobox.openDropdown()}
                     onBlur={() => combobox.closeDropdown()}
-                    autoFocus
+                    tabIndex={isOpen ? 0 : -1}
                     className={classes.searchInput}
-                    rightSection={suggestions.length && query && dropdownArrow}
+                    rightSection={suggestions.length > 0 && query ? dropdownArrow : undefined}
                     rightSectionPointerEvents="none"
                     onClick={() => combobox.toggleDropdown()}
                     radius="xl"

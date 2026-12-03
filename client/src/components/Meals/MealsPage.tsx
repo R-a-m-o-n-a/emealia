@@ -7,8 +7,10 @@ import {ButtonGroup} from "../Buttons/ButtonGroup.tsx";
 import {CloseButton} from "../Buttons/CloseButton.tsx";
 import {MenuButton} from "../Buttons/MenuButton.tsx";
 import {SearchButton} from "../Buttons/SearchButton.tsx";
+import {SwappingButtons} from "../Buttons/SwappingButtons/SwappingButtons.tsx";
 import {Navbar} from "../Navbar/Navbar.tsx";
 import {MealsList} from "./MealsList/MealsList.tsx";
+import classes from "./MealsPage.module.css";
 import {MealsSearchbar} from "./MealsSearchbar.tsx";
 
 export function MealsPage() {
@@ -31,24 +33,45 @@ export function MealsPage() {
     return (
         <>
             <Navbar>
-                {isSearchOpen
-                    ? (
-                        <MealsSearchbar
-                            meals={mealsWithTagNames}
-                            allTags={allTags}
-                            query={query}
-                            onQueryChange={setQuery}
-                            onFilteredMealsChange={setFilteredMeals}
-                        />
-                    )
-                    : <Title>Meals</Title>
-                }
+                <Title
+                    className={classes.title}
+                    data-hidden={isSearchOpen || undefined}
+                    aria-hidden={isSearchOpen}
+                >
+                    Meals
+                </Title>
                 <ButtonGroup>
-                    {isSearchOpen
-                        ? <CloseButton onClick={handleCloseSearch} />
-                        : <SearchButton onClick={() => setIsSearchOpen(true)} />
-                    }
-                    <MenuButton />
+                    <div
+                        className={classes.searchContainer}
+                        data-open={isSearchOpen || undefined}
+                    >
+                        <div
+                            className={classes.searchbar}
+                            aria-hidden={!isSearchOpen}
+                            inert={!isSearchOpen}
+                        >
+                            <MealsSearchbar
+                                meals={mealsWithTagNames}
+                                allTags={allTags}
+                                query={query}
+                                onQueryChange={setQuery}
+                                onFilteredMealsChange={setFilteredMeals}
+                                isOpen={isSearchOpen}
+                            />
+                        </div>
+                        <div
+                            className={classes.searchButton}
+                            aria-hidden={isSearchOpen}
+                            inert={isSearchOpen}
+                        >
+                            <SearchButton onClick={() => setIsSearchOpen(true)} />
+                        </div>
+                    </div>
+                    <SwappingButtons
+                        togglingBoolean={isSearchOpen}
+                        childIfTrue={<CloseButton onClick={handleCloseSearch} />}
+                        childIfFalse={<MenuButton />}
+                    />
                 </ButtonGroup>
             </Navbar>
             <MealsList filteredMeals={filteredMeals} />
